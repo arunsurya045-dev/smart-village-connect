@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Village Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==================== TOP BAR ==================== -->
+  <header>
+    <div class="topbar container">
+      <a href="#" class="brand" onclick="showPage('home')">
+        <span class="dot" title="live indicator"></span>
+        Smart Village Connect
+      </a>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span id="user-chip" style="font-size:0.85rem; background:rgba(255,255,255,0.2); padding:6px 10px; border-radius:20px; display:none;">
+          Guest
+        </span>
+        <button class="btn btn-outline" id="auth-btn" onclick="toggleAuth()" style="display:none;">
+          Login as Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav>
+    <ul class="nav-list container">
+      <li><a href="#" onclick="showPage('home')">Home</a></li>
+      <li><a href="#" onclick="showPage('directory')">Village Directory</a></li>
+      <li><a href="#" onclick="showPage('issues')">Report an Issue</a></li>
+      <li><a href="#" onclick="showPage('blood')">Blood Donors</a></li>
+      <li><a href="#" onclick="showPage('jobs')">Jobs</a></li>
+      <li><a href="#" onclick="showPage('admin')">Admin Dashboard</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== PAGES ==================== -->
+
+  <!-- HOME -->
+  <section id="home" class="page active">
+    <div class="container page-header">
+      <h1>Welcome to <span style="color:var(--primary)">Smart Village Connect</span></h1>
+      <p>One platform for every village. Create websites, share local information, report issues, and connect your community.</p>
+    </div>
+
+    <div class="card" style="max-width:720px;">
+      <h2 style="margin-bottom:12px; font-size:1.25rem; color:var(--primary-dark);">What would you like to do?</h2>
+      <div class="grid" style="max-width:660px;">
+        <a href="#" onclick="showPage('directory')" class="btn btn-primary" style="width:100%; text-align:center;">
+          Browse Village Information
+        </a>
+        <a href="#" onclick="showPage('issues')" class="btn btn-outline" style="width:100%; text-align:center;">
+          Report a Community Issue
+        </a>
+        <a href="#" onclick="showPage('blood')" class="btn btn-outline" style="width:100%; text-align:center;">
+          Find a Blood Donor
+        </a>
+        <a href="#" onclick="showPage('jobs')" class="btn btn-outline" style="width:100%; text-align:center;">
+          Browse Local Jobs
+        </a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h3 style="margin-bottom:10px; color:var(--primary-dark);">About this prototype</h3>
+      <p style="color:var(--muted); font-size:0.95rem;">
+        This is a learning prototype of Smart Village Connect. Data is saved in your browser (it resets if you clear
+        browser storage). Later phases add real login, a database, and deployment so multiple villages can use it at once.
+      </p>
+    </div>
+  </section>
+
+  <!-- VILLAGE DIRECTORY -->
+  <section id="directory" class="page">
+    <div class="container page-header">
+      <h1>Village Directory</h1>
+      <p>Public information from registered villages — bus routes, local workers, announcements, and contacts.</p>
+    </div>
+
+    <div class="card">
+      <div class="form-group" style="margin-bottom:16px; display:flex; gap:10px; align-items:flex-end;">
+        <input type="text" id="dir-search" placeholder="Search village name or district…" />
+        <button class="btn btn-primary btn-sm" onclick="renderDirectory()">Filter</button>
+      </div>
+      <div id="directory-list" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- REPORT ISSUE -->
+  <section id="issues" class="page">
+    <div class="container page-header">
+      <h1>Report a Community Issue</h1>
+      <p>Tell your village administrator about a problem — damaged roads, water shortages, broken streetlights, etc.</p>
+    </div>
+
+    <div class="card" style="max-width:600px;">
+      <form id="issue-form" onsubmit="submitIssue(event)">
+        <div class="form-group">
+          <label>Village</label>
+          <select id="issue-village" required></select>
+        </div>
+        <div class="form-group">
+          <label>Your name (optional)</label>
+          <input type="text" id="issue-name" placeholder="e.g. Ravi Kumar" />
+        </div>
+        <div class="form-group">
+          <label>Issue type</label>
+          <select id="issue-type" required>
+            <option value="Road">Damaged road</option>
+            <option value="Water">Water shortage</option>
+            <option value="Light">Broken streetlight</option>
+            <option value="Waste">Garbage / waste</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="issue-desc" placeholder="Where exactly is the problem and what happened?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Report</button>
+      </form>
+      <div id="issue-result" style="margin-top:14px; font-weight:600; color:var(--success);"></div>
+    </div>
+
+    <div class="card" style="margin-top:20px; max-width:600px;">
+      <h3 style="margin-bottom:10px; color:var(--primary-dark);">Your recent reports</h3>
+      <div id="my-issues" class="empty">No reports yet.</div>
+    </div>
+  </section>
+
+  <!-- BLOOD DONORS -->
+  <section id="blood" class="page">
+    <div class="container page-header">
+      <h1>Blood Donor Network</h1>
+      <p>Find voluntary donors in your village. Donors choose what to share and can go unavailable at any time.</p>
+    </div>
+
+    <div class="card">
+      <div class="form-group" style="margin-bottom:16px; display:flex; gap:10px; align-items:flex-end;">
+        <select id="blood-village" style="flex:1;"></select>
+        <select id="blood-group" style="width:150px;">
+          <option value="">All blood groups</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="renderDonors()">Search</button>
+      </div>
+      <div id="donor-list" class="grid"></div>
+    </div>
+
+    <div class="card" style="margin-top:20px; max-width:600px;">
+      <h3 style="margin-bottom:10px; color:var(--primary-dark);">Register as a donor</h3>
+      <p class="hint" style="margin-bottom:10px;">Your phone number is never shown publicly. The platform contacts you only if you consent.</p>
+      <form id="donor-form" onsubmit="registerDonor(event)">
+        <div class="form-group">
+          <label>Village</label>
+          <select id="donor-village" required></select>
+        </div>
+        <div class="form-group">
+          <label>Your name</label>
+          <input type="text" id="donor-name" required placeholder="e.g. Anjali Menon" />
+        </div>
+        <div class="form-group">
+          <label>Blood group</label>
+          <select id="donor-group" required>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Phone (kept private)</label>
+          <input type="tel" id="donor-phone" required placeholder="e.g. 9876543210" />
+        </div>
+        <div class="form-group">
+          <label style="display:flex; align-items:center; gap:8px; font-weight:600;">
+            <input type="checkbox" id="donor-consent" required /> I consent to be contacted for blood donation requests
+          </label>
+          <p class="hint">You can withdraw consent anytime from your village admin dashboard.</p>
+        </div>
+        <button type="submit" class="btn btn-primary">Register as Donor</button>
+      </form>
+      <div id="donor-result" style="margin-top:14px; font-weight:600; color:var(--success);"></div>
+    </div>
+  </section>
+
+  <!-- JOBS -->
+  <section id="jobs" class="page">
+    <div class="container page-header">
+      <h1>Local Job Portal</h1>
+      <p>Vacancies posted by local employers and village offices.</p>
+    </div>
+
+    <div class="card" style="max-width:720px;">
+      <div id="jobs-list"></div>
+    </div>
+
+    <div class="card" style="margin-top:20px; max-width:600px;">
+      <h3 style="margin-bottom:10px; color:var(--primary-dark);">Post a job (employer / admin)</h3>
+      <form id="job-form" onsubmit="postJob(event)">
+        <div class="form-group">
+          <label>Village</label>
+          <select id="job-village" required></select>
+        </div>
+        <div class="form-group">
+          <label>Job title</label>
+          <input type="text" id="job-title" required placeholder="e.g. Electrician" />
+        </div>
+        <div class="form-group">
+          <label>Employer / organization</label>
+          <input type="text" id="job-employer" required placeholder="e.g. Village Panchayat" />
+        </div>
+        <div class="form-group">
+          <label>Closing date</label>
+          <input type="date" id="job-date" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Post Job</button>
+      </form>
+      <div id="job-result" style="margin-top:14px; font-weight:600; color:var(--success);"></div>
+    </div>
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <section id="admin" class="page">
+    <div class="container page-header">
+      <h1>Admin Dashboard</h1>
+      <p>Manage villages, users, and community requests.</p>
+    </div>
+
+    <div class="card" style="max-width:720px;">
+      <h3 style="margin-bottom:12px; color:var(--primary-dark);">1. Create a village</h3>
+      <form id="village-form" onsubmit="createVillage(event)">
+        <div class="form-group" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label>Village name</label>
+            <input type="text" id="village-name" required placeholder="e.g. Green Valley" />
+          </div>
+          <div class="form-group">
+            <label>District</label>
+            <input type="text" id="village-district" required placeholder="e.g. Ernakulam" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" id="village-desc" placeholder="A short description…" />
+        </div>
+        <button type="submit" class="btn btn-primary">Create Village</button>
+      </form>
+      <div id="village-result" style="margin-top:14px; font-weight:600; color:var(--success);"></div>
+    </div>
+
+    <div class="card" style="margin-top:20px; max-width:720px;">
+      <h3 style="margin-bottom:12px; color:var(--primary-dark);">2. Issue reports (review &amp; update)</h3>
+      <div id="admin-issues" class="table-wrap"></div>
+    </div>
+
+    <div class="card" style="margin-top:20px; max-width:720px;">
+      <h3 style="margin-bottom:12px; color:var(--primary-dark);">3. Registered villages</h3>
+      <div id="village-list" class="table-wrap"></div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
