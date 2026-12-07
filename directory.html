@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Village Directory - Smart Village Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="topbar container">
+      <a href="home.html" class="brand">
+        <span class="dot" title="live indicator"></span>
+        Smart Village Connect
+      </a>
+      <div class="user-area">
+        <span id="user-chip" class="user-chip">Guest</span>
+        <button class="btn-auth" id="auth-btn">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <ul class="nav-list container">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="directory.html" class="active">Village Directory</a></li>
+      <li><a href="issues.html">Report an Issue</a></li>
+      <li><a href="blood.html">Blood Donors</a></li>
+      <li><a href="jobs.html">Jobs</a></li>
+      <li><a href="admin.html" data-role="platform_admin,village_admin">Admin Dashboard</a></li>
+    </ul>
+  </nav>
+
+  <section class="page active container" style="padding: 20px 16px 40px;">
+    <div class="page-header">
+      <h1>Village Directory</h1>
+      <p>Public information from registered villages.</p>
+    </div>
+
+    <div class="card">
+      <div class="form-group" style="margin-bottom: 16px; display: flex; gap: 10px; align-items: flex-end;">
+        <input type="text" id="dir-search" placeholder="Search village name or district…" />
+        <button class="btn btn-primary btn-sm" onclick="renderDirectory()">Filter</button>
+      </div>
+      <div id="directory-list" class="grid"></div>
+    </div>
+  </section>
+
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if (!requireAccess()) { }
+    renderUserChip();
+    renderDirectory();
+  </script>
+</body>
+</html>
