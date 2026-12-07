@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home - Smart Village Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="topbar container">
+      <a href="home.html" class="brand">
+        <span class="dot" title="live indicator"></span>
+        Smart Village Connect
+      </a>
+      <div class="user-area">
+        <span id="user-chip" class="user-chip">Guest</span>
+        <button class="btn-auth" id="auth-btn">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <ul class="nav-list container">
+      <li><a href="home.html" class="active">Home</a></li>
+      <li><a href="directory.html">Village Directory</a></li>
+      <li><a href="issues.html">Report an Issue</a></li>
+      <li><a href="blood.html">Blood Donors</a></li>
+      <li><a href="jobs.html">Jobs</a></li>
+      <li><a href="admin.html" data-role="platform_admin,village_admin">Admin Dashboard</a></li>
+    </ul>
+  </nav>
+
+  <section class="page active container" style="padding: 40px 16px;">
+    <div class="card" style="max-width: 720px;">
+      <h1 style="margin-bottom: 12px; color: var(--primary-dark);">Welcome to <span style="color: var(--primary)">Smart Village Connect</span></h1>
+      <p style="color: var(--muted); margin-bottom: 24px;">
+        One platform for every village. Create websites, share local information, report issues,
+        find blood donors, and browse local jobs — all in one place.
+      </p>
+
+      <div class="grid" style="max-width: 660px;">
+        <a href="directory.html" class="btn btn-primary" style="width: 100%; text-align: center;">
+          Browse Village Information
+        </a>
+        <a href="issues.html" class="btn btn-outline" style="width: 100%; text-align: center;">
+          Report a Community Issue
+        </a>
+        <a href="blood.html" class="btn btn-outline" style="width: 100%; text-align: center;">
+          Find a Blood Donor
+        </a>
+        <a href="jobs.html" class="btn btn-outline" style="width: 100%; text-align: center;">
+          Browse Local Jobs
+        </a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 20px; max-width: 720px;">
+      <h3 style="margin-bottom: 10px; color: var(--primary-dark);">What you can do here</h3>
+      <div class="grid">
+        <div class="card" style="padding: 16px;">
+          <strong style="color: var(--primary-dark);">📍 Village Directory</strong>
+          <p style="font-size: 0.9rem; color: var(--muted); margin-top: 8px;">Browse registered villages and their information by district.</p>
+        </div>
+        <div class="card" style="padding: 16px;">
+          <strong style="color: var(--primary-dark);">⚠️ Report an Issue</strong>
+          <p style="font-size: 0.9rem; color: var(--muted); margin-top: 8px;">Tell your village admin about damaged roads, water shortages, or broken streetlights.</p>
+        </div>
+        <div class="card" style="padding: 16px;">
+          <strong style="color: var(--primary-dark);">🩸 Blood Donors</strong>
+          <p style="font-size: 0.9rem; color: var(--muted); margin-top: 8px;">Find voluntary donors in your village. Phone numbers stay private.</p>
+        </div>
+        <div class="card" style="padding: 16px;">
+          <strong style="color: var(--primary-dark);">💼 Jobs Portal</strong>
+          <p style="font-size: 0.9rem; color: var(--muted); margin-top: 8px;">Browse local job vacancies posted by village offices and employers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Protect this page
+    if (!requireAccess()) { }
+    renderUserChip();
+  </script>
+</body>
+</html>
