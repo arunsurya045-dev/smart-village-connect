@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Smart Village Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-page">
+
+  <header>
+    <div class="topbar container">
+      <a href="index.html" class="brand">
+        <span class="dot" title="live indicator"></span>
+        Smart Village Connect
+      </a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="login-box">
+      <h2>Welcome Back</h2>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="login-email" required placeholder="admin@village.gov.in" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" required />
+        </div>
+        <div id="login-error" style="display:none; color: var(--danger); font-size: 0.9rem; margin-bottom: 12px;"></div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+      </form>
+
+      <div class="role-hint">
+        <strong>Demo accounts:</strong><br>
+        • Platform Admin: admin@village.gov.in / admin123<br>
+        • Village Admin: village@greenvalley.in / village123<br>
+        • Resident: resident@greenvalley.in / resident123
+      </div>
+
+      <p style="margin-top: 16px; font-size: 0.85rem; color: var(--muted); text-align: center;">
+        Don't have an account? Contact your platform administrator.
+      </p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>
