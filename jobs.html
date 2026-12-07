@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobs - Smart Village Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="topbar container">
+      <a href="home.html" class="brand">
+        <span class="dot" title="live indicator"></span>
+        Smart Village Connect
+      </a>
+      <div class="user-area">
+        <span id="user-chip" class="user-chip">Guest</span>
+        <button class="btn-auth" id="auth-btn">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <ul class="nav-list container">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="directory.html">Village Directory</a></li>
+      <li><a href="issues.html">Report an Issue</a></li>
+      <li><a href="blood.html">Blood Donors</a></li>
+      <li><a href="jobs.html" class="active">Jobs</a></li>
+      <li><a href="admin.html" data-role="platform_admin,village_admin">Admin Dashboard</a></li>
+    </ul>
+  </nav>
+
+  <section class="page active container" style="padding: 20px 16px 40px;">
+    <div class="page-header">
+      <h1>Local Job Portal</h1>
+      <p>Vacancies posted by local employers and village offices.</p>
+    </div>
+
+    <div class="card" style="max-width: 720px;">
+      <div id="jobs-list"></div>
+    </div>
+
+    <div class="card" style="margin-top: 20px; max-width: 600px;" data-role="village_admin,platform_admin">
+      <h3 style="margin-bottom: 10px; color: var(--primary-dark);">Post a job (admin only)</h3>
+      <form id="job-form" onsubmit="postJob(event)">
+        <div class="form-group">
+          <label>Village</label>
+          <select id="job-village" required></select>
+        </div>
+        <div class="form-group">
+          <label>Job title</label>
+          <input type="text" id="job-title" required placeholder="e.g. Electrician" />
+        </div>
+        <div class="form-group">
+          <label>Employer / organization</label>
+          <input type="text" id="job-employer" required placeholder="e.g. Village Panchayat" />
+        </div>
+        <div class="form-group">
+          <label>Closing date</label>
+          <input type="date" id="job-date" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Post Job</button>
+      </form>
+      <div id="job-result" style="margin-top: 14px; font-weight: 600; color: var(--success);"></div>
+    </div>
+  </section>
+
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if (!requireAccess()) { }
+    renderUserChip();
+    populateVillageSelects();
+    renderJobs();
+  </script>
+</body>
+</html>
