@@ -208,23 +208,21 @@ function handleLoginForm(event) {
 }
 
 // ------------------------------------------------------------------
-// INIT
+// INIT (runs immediately since script loads at end of <body>)
 // ------------------------------------------------------------------
 
-document.addEventListener('DOMContentLoaded', () => {
-  renderUserChip();
+renderUserChip();
 
-  // If on login page, wire up the form
-  const loginForm = document.getElementById('login-form');
-  if (loginForm) {
-    loginForm.addEventListener('submit', handleLoginForm);
-  }
+// If on login page, wire up the form
+const loginForm = document.getElementById('login-form');
+if (loginForm) {
+  loginForm.addEventListener('submit', handleLoginForm);
+}
 
-  // Auto-redirect logged-in users away from login page
-  if (window.location.pathname.includes('login.html') && isLoggedIn()) {
-    redirectToHome();
-  }
-});
+// Auto-redirect logged-in users away from login page
+if (window.location.pathname.includes('login.html') && isLoggedIn()) {
+  redirectToHome();
+}
 
 // Expose globally for inline HTML handlers
 window.requireAccess = requireAccess;
