@@ -135,6 +135,7 @@ function renderUserChip() {
   const loginLink = document.getElementById('login-link');
   const logoutBtn = document.getElementById('logout-btn');
   const roleBadges = document.querySelectorAll('[data-role]');
+  const session = getSession();
 
   if (!session) {
     // Not logged in
