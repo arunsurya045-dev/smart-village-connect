@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Donors - Smart Village Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="topbar container">
+      <a href="home.html" class="brand">
+        <span class="dot" title="live indicator"></span>
+        Smart Village Connect
+      </a>
+      <div class="user-area">
+        <span id="user-chip" class="user-chip">Guest</span>
+        <button class="btn-auth" id="auth-btn">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <ul class="nav-list container">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="directory.html">Village Directory</a></li>
+      <li><a href="issues.html">Report an Issue</a></li>
+      <li><a href="blood.html" class="active">Blood Donors</a></li>
+      <li><a href="jobs.html">Jobs</a></li>
+      <li><a href="admin.html" data-role="platform_admin,village_admin">Admin Dashboard</a></li>
+    </ul>
+  </nav>
+
+  <section class="page active container" style="padding: 20px 16px 40px;">
+    <div class="page-header">
+      <h1>Blood Donor Network</h1>
+      <p>Find voluntary donors in your village. Donors choose what to share and can go unavailable at any time.</p>
+    </div>
+
+    <div class="card">
+      <div class="form-group" style="margin-bottom: 16px; display: flex; gap: 10px; align-items: flex-end;">
+        <select id="blood-village" style="flex: 1;"></select>
+        <select id="blood-group" style="width: 150px;">
+          <option value="">All blood groups</option>
+          <option value="A+">A+</option><option value="A-">A-</option>
+          <option value="B+">B+</option><option value="B-">B-</option>
+          <option value="O+">O+</option><option value="O-">O-</option>
+          <option value="AB+">AB+</option><option value="AB-">AB-</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="renderDonors()">Search</button>
+      </div>
+      <div id="donor-list" class="grid"></div>
+    </div>
+
+    <div class="card" style="margin-top: 20px; max-width: 600px;">
+      <h3 style="margin-bottom: 10px; color: var(--primary-dark);">Register as a donor</h3>
+      <p class="hint" style="margin-bottom: 10px;">Your phone number is never shown publicly. The platform contacts you only if you consent.</p>
+      <form id="donor-form" onsubmit="registerDonor(event)">
+        <div class="form-group">
+          <label>Village</label>
+          <select id="donor-village" required></select>
+        </div>
+        <div class="form-group">
+          <label>Your name</label>
+          <input type="text" id="donor-name" required placeholder="e.g. Anjali Menon" />
+        </div>
+        <div class="form-group">
+          <label>Blood group</label>
+          <select id="donor-group" required>
+            <option value="A+">A+</option><option value="A-">A-</option>
+            <option value="B+">B+</option><option value="B-">B-</option>
+            <option value="O+">O+</option><option value="O-">O-</option>
+            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Phone (kept private)</label>
+          <input type="tel" id="donor-phone" required placeholder="e.g. 9876543210" />
+        </div>
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 8px; font-weight: 600;">
+            <input type="checkbox" id="donor-consent" required />
+            I consent to be contacted for blood donation requests
+          </label>
+          <p class="hint">You can withdraw consent anytime from your village admin dashboard.</p>
+        </div>
+        <button type="submit" class="btn btn-primary">Register as Donor</button>
+      </form>
+      <div id="donor-result" style="margin-top: 14px; font-weight: 600; color: var(--success);"></div>
+    </div>
+  </section>
+
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if (!requireAccess()) { }
+    renderUserChip();
+    populateVillageSelects();
+    renderDonors();
+  </script>
+</body>
+</html>

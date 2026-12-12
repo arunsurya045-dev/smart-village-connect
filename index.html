@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Village Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="topbar container">
+      <a href="home.html" class="brand">
+        <span class="dot" title="live indicator"></span>
+        Smart Village Connect
+      </a>
+      <div class="user-area">
+        <span id="user-chip" class="user-chip">Guest</span>
+        <button class="btn-auth" id="auth-btn">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <ul class="nav-list container">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="directory.html">Village Directory</a></li>
+      <li><a href="issues.html">Report an Issue</a></li>
+      <li><a href="blood.html">Blood Donors</a></li>
+      <li><a href="jobs.html">Jobs</a></li>
+      <li><a href="admin.html" data-role="platform_admin,village_admin">Admin Dashboard</a></li>
+    </ul>
+  </nav>
+
+  <main class="container" style="padding: 40px 16px;">
+    <div class="card" style="max-width: 720px;">
+      <h1 style="margin-bottom: 12px; color: var(--primary-dark);">Welcome to Smart Village Connect</h1>
+      <p style="color: var(--muted); margin-bottom: 24px;">
+        One platform for every village. Create websites, share local information, report issues,
+        find blood donors, and browse local jobs — all in one place.
+      </p>
+
+      <div class="grid" style="max-width: 660px;">
+        <a href="directory.html" class="btn btn-primary" style="width: 100%; text-align: center;">
+          Browse Village Information
+        </a>
+        <a href="issues.html" class="btn btn-outline" style="width: 100%; text-align: center;">
+          Report a Community Issue
+        </a>
+        <a href="blood.html" class="btn btn-outline" style="width: 100%; text-align: center;">
+          Find a Blood Donor
+        </a>
+        <a href="jobs.html" class="btn btn-outline" style="width: 100%; text-align: center;">
+          Browse Local Jobs
+        </a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 20px; max-width: 720px;">
+      <h3 style="margin-bottom: 10px; color: var(--primary-dark);">Demo Accounts</h3>
+      <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 12px;">
+        Log in with any of these to try different roles:
+      </p>
+      <table style="font-size: 0.9rem;">
+        <thead>
+          <tr><th style="text-align:left;">Email</th><th style="text-align:left;">Password</th><th style="text-align:left;">Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>admin@village.gov.in</td><td>admin123</td><td>Platform Admin</td></tr>
+          <tr><td>village@greenvalley.in</td><td>village123</td><td>Village Admin</td></tr>
+          <tr><td>resident@greenvalley.in</td><td>resident123</td><td>Resident</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top: 20px; max-width: 720px;">
+      <h3 style="margin-bottom: 10px; color: var(--primary-dark);">About</h3>
+      <p style="font-size: 0.95rem; color: var(--muted);">
+        This is a Phase 2 prototype of Smart Village Connect (BCA Mini Project).
+        It includes login, role-based access, and multi-village support. Data is saved
+        in your browser for demonstration purposes.
+      </p>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>
