@@ -10,7 +10,10 @@ const STORAGE = {
   VILLAGES: 'svc_villages',
   ISSUES:   'svc_issues',
   DONORS:   'svc_donors',
-  JOBS:     'svc_jobs'
+  JOBS:     'svc_jobs',
+  SHOPS:    'svc_shops',
+  ANNOUNCEMENTS: 'svc_announcements',
+  NOTIFICATIONS: 'svc_notifications'
 };
 
 // ------------------------------------------------------------------
@@ -475,6 +478,15 @@ document.addEventListener('DOMContentLoaded', () => {
   loadSampleData();
   populateVillageSelects();
 });
+
+window.renderShops = function() { console.log("renderShops called"); };
+window.renderAnnouncements = function() { console.log("renderAnnouncements called"); };
+window.addNotification = function(type, message) {
+  const n = { id: 'n'+Date.now(), type, message, isRead: false, createdAt: new Date().toISOString() };
+  const notifications = getStore(STORAGE.NOTIFICATIONS);
+  notifications.push(n);
+  setStore(STORAGE.NOTIFICATIONS, notifications);
+};
 
 // Expose globally
 window.getStore = getStore;
