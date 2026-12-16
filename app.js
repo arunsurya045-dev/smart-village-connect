@@ -479,8 +479,38 @@ document.addEventListener('DOMContentLoaded', () => {
   populateVillageSelects();
 });
 
-window.renderShops = function() { console.log("renderShops called"); };
-window.renderAnnouncements = function() { console.log("renderAnnouncements called"); };
+window.renderShops = function() {
+  const container = document.getElementById('shops-list');
+  if (!container) return;
+  const shops = getStore(STORAGE.SHOPS);
+  if (shops.length === 0) {
+    container.innerHTML = '<div class="empty">No shops listed yet.</div>';
+    return;
+  }
+  container.innerHTML = shops.map(s => `
+    <div class="card">
+      <div style="font-weight:700;">${escapeHtml(s.name)}</div>
+      <div style="color:var(--muted); font-size:0.9rem;">${escapeHtml(s.category)}</div>
+    </div>
+  `).join('');
+};
+
+window.renderAnnouncements = function() {
+  const container = document.getElementById('announcements-list');
+  if (!container) return;
+  const announcements = getStore(STORAGE.ANNOUNCEMENTS);
+  if (announcements.length === 0) {
+    container.innerHTML = '<div class="empty">No announcements yet.</div>';
+    return;
+  }
+  container.innerHTML = announcements.map(a => `
+    <div class="card">
+      <div style="font-weight:700;">${escapeHtml(a.title)}</div>
+      <div style="color:var(--muted); font-size:0.9rem;">${new Date(a.createdAt).toLocaleDateString()}</div>
+      <p style="margin-top:8px;">${escapeHtml(a.content)}</p>
+    </div>
+  `).join('');
+};
 window.addNotification = function(type, message) {
   const n = { id: 'n'+Date.now(), type, message, isRead: false, createdAt: new Date().toISOString() };
   const notifications = getStore(STORAGE.NOTIFICATIONS);
