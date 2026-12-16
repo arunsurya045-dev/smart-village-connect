@@ -518,7 +518,28 @@ window.addNotification = function(type, message) {
   setStore(STORAGE.NOTIFICATIONS, notifications);
 };
 
+window.renderNotifications = function() {
+  const container = document.getElementById('notifications-list');
+  if (!container) return;
+  const notifications = getStore(STORAGE.NOTIFICATIONS);
+  if (notifications.length === 0) {
+    container.innerHTML = '<div class="empty">No notifications.</div>';
+    return;
+  }
+  container.innerHTML = notifications.map(n => `
+    <div class="card ${n.isRead ? '' : 'unread'}">
+      <div style="font-weight:700;">${escapeHtml(n.type)}</div>
+      <p>${escapeHtml(n.message)}</p>
+      <div style="color:var(--muted); font-size:0.8rem;">${new Date(n.createdAt).toLocaleDateString()}</div>
+    </div>
+  `).join('');
+};
+
 // Expose globally
+window.renderShops = renderShops;
+window.renderAnnouncements = renderAnnouncements;
+window.renderNotifications = renderNotifications;
+window.addNotification = addNotification;
 window.getStore = getStore;
 window.setStore = setStore;
 window.showToast = showToast;
