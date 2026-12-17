@@ -14,24 +14,24 @@
         <span class="dot" title="live indicator"></span>
         Smart Village Connect
       </a>
-              <a href="notifications.html" style="margin-right:15px; color:white; font-size:1.2rem;">&#128276;</a>
-
+      <div class="user-area">
+        <a href="notifications.html" style="margin-right:15px; color:white; font-size:1.2rem;">&#128276;</a>
         <span id="user-chip" class="user-chip">Guest</span>
         <button class="btn-auth" id="auth-btn">Login</button>
       </div>
     </div>
   </header>
 
-    <nav>
+  <nav>
     <ul class="nav-list container">
-      <li><a href="home.html" >Home</a></li>
+      <li><a href="home.html">Home</a></li>
       <li><a href="directory.html" class="active">Village Directory</a></li>
-      <li><a href="shops.html" >Shops</a></li>
-      <li><a href="announcements.html" >Announcements</a></li>
-      <li><a href="issues.html" >Report an Issue</a></li>
-      <li><a href="blood.html" >Blood Donors</a></li>
-      <li><a href="jobs.html" >Jobs</a></li>
-      <li><a href="admin.html"  data-role="platform_admin,village_admin">Admin Dashboard</a></li>
+      <li><a href="shops.html">Shops</a></li>
+      <li><a href="announcements.html">Announcements</a></li>
+      <li><a href="issues.html">Report an Issue</a></li>
+      <li><a href="blood.html">Blood Donors</a></li>
+      <li><a href="jobs.html">Jobs</a></li>
+      <li><a href="admin.html" data-role="platform_admin,village_admin">Admin Dashboard</a></li>
     </ul>
   </nav>
 
@@ -43,7 +43,7 @@
 
     <div class="card">
       <div class="form-group" style="margin-bottom: 16px; display: flex; gap: 10px; align-items: flex-end;">
-        <input type="text" id="dir-search" placeholder="Search village name or districtâ€¦" />
+        <input type="text" id="dir-search" placeholder="Search village name or district..." />
         <button class="btn btn-primary btn-sm" onclick="renderDirectory()">Filter</button>
       </div>
       <div id="directory-list" class="grid"></div>
@@ -59,5 +59,3 @@
   </script>
 </body>
 </html>
-
-
