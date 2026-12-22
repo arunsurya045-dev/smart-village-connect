@@ -251,6 +251,23 @@ header {
 @media (min-width: 768px) { .login-visual-side { display: flex; align-items: center; justify-content: center; } }
 .login-form-container { width: 100%; max-width: 420px; background: var(--white); padding: 50px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); position: relative; }
 
+/* ---------- Logout Button ---------- */
+.btn-logout {
+  background: transparent;
+  color: var(--primary-forest);
+  border: 1px solid var(--primary-forest);
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+.btn-logout:hover {
+  background: var(--primary-forest);
+  color: #fff;
+}
+
 .leaf-decoration {
   position: absolute;
   pointer-events: none;
