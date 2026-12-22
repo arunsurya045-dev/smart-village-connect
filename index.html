@@ -3,86 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Village Connect</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Smart Village Connect - Empowering Rural India</title>
+  <link rel="stylesheet" href="style-botanical.css" />
 </head>
 <body>
 
   <header>
     <div class="topbar container">
-      <a href="home.html" class="brand">
-        <span class="dot" title="live indicator"></span>
+      <a href="index.html" class="brand">
+        <span class="dot"></span>
         Smart Village Connect
       </a>
-              <a href="notifications.html" style="margin-right:15px; color:white; font-size:1.2rem;">&#128276;</a>
-
-        <span id="user-chip" class="user-chip">Guest</span>
-        <button class="btn-auth" id="auth-btn">Login</button>
+      <div class="user-area">
+        <a href="login.html" class="btn-auth">Login</a>
       </div>
     </div>
   </header>
 
-  <nav>
-    <ul class="nav-list container">
-      <li><a href="home.html">Home</a></li>
-      <li><a href="directory.html">Village Directory</a></li>
-      <li><a href="issues.html">Report an Issue</a></li>
-      <li><a href="blood.html">Blood Donors</a></li>
-      <li><a href="jobs.html">Jobs</a></li>
-      <li><a href="admin.html" data-role="platform_admin,village_admin">Admin Dashboard</a></li>
-    </ul>
-  </nav>
+  <main>
+    <section style="background: linear-gradient(135deg, var(--primary) 0%, #064e3b 100%); color: #fff; padding: 100px 0; position: relative; overflow: hidden;">
+      <div class="container" style="position: relative; z-index: 2; text-align: center;">
+        <h1 style="font-size: 3.5rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 24px; line-height: 1.1;">Digital India Starts <br><span style="color: var(--primary-emerald)">From the Village.</span></h1>
+        <p style="font-size: 1.25rem; opacity: 0.9; max-width: 700px; margin: 0 auto 40px; line-height: 1.7;">The comprehensive digital gateway for village governance, community engagement, and essential rural services.</p>
+        <div style="display: flex; gap: 20px; justify-content: center;">
+          <a href="login.html" class="btn" style="background: var(--primary-emerald); color: #fff; padding: 16px 32px; font-size: 1.1rem;">Get Started</a>
+          <a href="#about" class="btn" style="border: 2px solid rgba(255,255,255,0.2); color: #fff; padding: 16px 32px; font-size: 1.1rem;">Learn More</a>
+        </div>
+      </div>
+      <!-- Decorative element -->
+      <div style="position: absolute; bottom: -50px; right: -50px; width: 300px; height: 300px; background: var(--primary-emerald); border-radius: 50%; opacity: 0.1; filter: blur(60px);"></div>
+    </section>
 
-  <main class="container" style="padding: 40px 16px;">
-    <div class="card" style="max-width: 720px;">
-      <h1 style="margin-bottom: 12px; color: var(--primary-dark);">Welcome to Smart Village Connect</h1>
-      <p style="color: var(--muted); margin-bottom: 24px;">
-        One platform for every village. Create websites, share local information, report issues,
-        find blood donors, and browse local jobs — all in one place.
-      </p>
-
-      <div class="grid" style="max-width: 660px;">
-        <a href="directory.html" class="btn btn-primary" style="width: 100%; text-align: center;">
-          Browse Village Information
-        </a>
-        <a href="issues.html" class="btn btn-outline" style="width: 100%; text-align: center;">
-          Report a Community Issue
-        </a>
-        <a href="blood.html" class="btn btn-outline" style="width: 100%; text-align: center;">
-          Find a Blood Donor
-        </a>
-        <a href="jobs.html" class="btn btn-outline" style="width: 100%; text-align: center;">
-          Browse Local Jobs
-        </a>
+    <div class="container" style="margin-top: -60px; position: relative; z-index: 3;">
+      <div class="grid">
+        <div class="card" style="text-align: center; padding: 40px 32px;">
+          <span style="font-size: 3rem; display: block; margin-bottom: 16px;">🏛️</span>
+          <h3 style="margin-bottom: 12px; font-weight: 700;">Local Governance</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Streamlined administration and village management for local authorities.</p>
+        </div>
+        <div class="card" style="text-align: center; padding: 40px 32px;">
+          <span style="font-size: 3rem; display: block; margin-bottom: 16px;">🤝</span>
+          <h3 style="margin-bottom: 12px; font-weight: 700;">Community First</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">A direct platform for residents to report issues and seek support.</p>
+        </div>
+        <div class="card" style="text-align: center; padding: 40px 32px;">
+          <span style="font-size: 3rem; display: block; margin-bottom: 16px;">📈</span>
+          <h3 style="margin-bottom: 12px; font-weight: 700;">Growth Focused</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Connecting local talent with employment and livelihood opportunities.</p>
+        </div>
       </div>
     </div>
 
-    <div class="card" style="margin-top: 20px; max-width: 720px;">
-      <h3 style="margin-bottom: 10px; color: var(--primary-dark);">Demo Accounts</h3>
-      <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 12px;">
-        Log in with any of these to try different roles:
-      </p>
-      <table style="font-size: 0.9rem;">
-        <thead>
-          <tr><th style="text-align:left;">Email</th><th style="text-align:left;">Password</th><th style="text-align:left;">Role</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>admin@village.gov.in</td><td>admin123</td><td>Platform Admin</td></tr>
-          <tr><td>village@greenvalley.in</td><td>village123</td><td>Village Admin</td></tr>
-          <tr><td>resident@greenvalley.in</td><td>resident123</td><td>Resident</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="card" style="margin-top: 20px; max-width: 720px;">
-      <h3 style="margin-bottom: 10px; color: var(--primary-dark);">About</h3>
-      <p style="font-size: 0.95rem; color: var(--muted);">
-        This is a Phase 2 prototype of Smart Village Connect (BCA Mini Project).
-        It includes login, role-based access, and multi-village support. Data is saved
-        in your browser for demonstration purposes.
-      </p>
-    </div>
+    <section id="about" class="container" style="padding: 100px 0;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+        <div>
+          <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--secondary); margin-bottom: 24px; letter-spacing: -0.02em;">Empowering the heart <br>of our nation.</h2>
+          <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 32px; line-height: 1.8;">Smart Village Connect is built on the vision of a self-reliant, digitally connected rural India. We provide villages with the tools to manage their data, residents with the voice to improve their surroundings, and donors with the means to save lives.</p>
+          <ul style="list-style: none; display: grid; gap: 16px;">
+            <li style="display: flex; gap: 12px; align-items: center; font-weight: 600; color: var(--primary);">
+              <span style="color: var(--primary-emerald); font-size: 1.2rem;">✓</span> Unified Village Directory
+            </li>
+            <li style="display: flex; gap: 12px; align-items: center; font-weight: 600; color: var(--primary);">
+              <span style="color: var(--primary-emerald); font-size: 1.2rem;">✓</span> Real-time Issue Tracking
+            </li>
+            <li style="display: flex; gap: 12px; align-items: center; font-weight: 600; color: var(--primary);">
+              <span style="color: var(--primary-emerald); font-size: 1.2rem;">✓</span> Localized Job Search
+            </li>
+            <li style="display: flex; gap: 12px; align-items: center; font-weight: 600; color: var(--primary);">
+              <span style="color: var(--primary-emerald); font-size: 1.2rem;">✓</span> Emergency Blood Network
+            </li>
+          </ul>
+        </div>
+        <div style="background: var(--primary-light); padding: 40px; border-radius: var(--radius-lg); position: relative;">
+           <div class="card" style="margin-bottom: 20px; border-left: 4px solid var(--primary-emerald);">
+             <h4 style="margin-bottom: 8px;">"The future depends on what you do today."</h4>
+             <p style="font-size: 0.9rem; color: var(--text-muted);">Mahatma Gandhi</p>
+           </div>
+           <div style="background: var(--primary); color: #fff; padding: 24px; border-radius: var(--radius);">
+             <h4 style="margin-bottom: 12px; font-weight: 700;">Demo Platform Access</h4>
+             <p style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 16px;">Try our role-based dashboards using the following test credentials:</p>
+             <div style="font-family: monospace; font-size: 0.85rem; display: grid; gap: 8px;">
+               <div style="background: rgba(255,255,255,0.1); padding: 8px 12px; border-radius: 4px;">admin@village.gov.in / admin123</div>
+               <div style="background: rgba(255,255,255,0.1); padding: 8px 12px; border-radius: 4px;">village@greenvalley.in / village123</div>
+             </div>
+           </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer style="background: var(--secondary); color: #94a3b8; padding: 80px 0 40px; text-align: center;">
+    <div class="container">
+      <div class="brand" style="color: #fff; justify-content: center; margin-bottom: 24px;">
+        <span class="dot"></span>
+        Smart Village Connect
+      </div>
+      <p style="margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto;">Building the digital infrastructure for a modern, transparent, and connected rural India.</p>
+      <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 40px; font-size: 0.85rem;">
+        &copy; 2026 Smart Village Connect. A BCA Mini Project Contribution.
+      </div>
+    </div>
+  </footer>
 
   <script src="auth.js"></script>
 </body>

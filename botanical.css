@@ -1,0 +1,136 @@
+﻿:root {
+  --botanical-forest: #245C45;
+  --botanical-emerald: #398B72;
+  --botanical-mint: #F0FAF6;
+  --botanical-white: #FFFFFF;
+  --botanical-text: #244C3C;
+  --botanical-muted: #89968F;
+  --botanical-input: #F3F5F3;
+}
+
+body.login-page {
+  background-color: var(--botanical-mint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+.auth-container {
+  display: flex;
+  width: 900px;
+  height: 600px;
+  background: white;
+  border-radius: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+  overflow: hidden;
+  position: relative;
+  z-index: 10;
+}
+
+.auth-card-left {
+  flex: 1.2;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-card-right {
+  flex: 1;
+  background-color: var(--botanical-forest);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.leaf-decoration {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.leaf-top-left { top: -20px; left: -20px; transform: rotate(-15deg); }
+.leaf-bottom-right { bottom: -20px; right: -20px; transform: rotate(165deg); }
+
+.auth-form h2 {
+  font-size: 2rem;
+  color: var(--botanical-text);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.auth-form p {
+  color: var(--botanical-muted);
+  margin-bottom: 32px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--botanical-text);
+  margin-bottom: 8px;
+}
+
+.input-field {
+  width: 100%;
+  background: var(--botanical-input);
+  border: none;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 1rem;
+  color: var(--botanical-text);
+  transition: all 0.3s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--botanical-emerald);
+}
+
+.btn-login {
+  background: var(--botanical-emerald);
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+  margin-top: 10px;
+}
+
+.btn-login:hover {
+  background: var(--botanical-forest);
+  transform: translateY(-2px);
+}
+
+.demo-section {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+@media (max-width: 950px) {
+  .auth-container {
+    width: 95%;
+    height: auto;
+    flex-direction: column;
+  }
+  .auth-card-right {
+    height: 200px;
+  }
+  .auth-card-left {
+    padding: 40px;
+  }
+}

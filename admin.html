@@ -4,50 +4,52 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Dashboard - Smart Village Connect</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style-botanical.css" />
 </head>
 <body>
 
   <header>
     <div class="topbar container">
       <a href="home.html" class="brand">
-        <span class="dot" title="live indicator"></span>
+        <span class="dot"></span>
         Smart Village Connect
       </a>
-              <a href="notifications.html" style="margin-right:15px; color:white; font-size:1.2rem;">&#128276;</a>
-
+      <div class="user-area">
+        <a href="notifications.html" style="text-decoration: none; font-size: 1.2rem;">&#128276;</a>
         <span id="user-chip" class="user-chip">Guest</span>
         <button class="btn-auth" id="auth-btn">Login</button>
       </div>
     </div>
   </header>
 
-    <nav>
-    <ul class="nav-list container">
-      <li><a href="home.html" >Home</a></li>
-      <li><a href="directory.html" >Village Directory</a></li>
-      <li><a href="shops.html" >Shops</a></li>
-      <li><a href="announcements.html" >Announcements</a></li>
-      <li><a href="issues.html" >Report an Issue</a></li>
-      <li><a href="blood.html" >Blood Donors</a></li>
-      <li><a href="jobs.html" >Jobs</a></li>
-      <li><a href="admin.html" class="active" data-role="platform_admin,village_admin">Admin Dashboard</a></li>
-    </ul>
+  <nav>
+    <div class="container">
+      <ul class="nav-list">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="directory.html">Village Directory</a></li>
+        <li><a href="shops.html">Shops</a></li>
+        <li><a href="announcements.html">Announcements</a></li>
+        <li><a href="issues.html">Report an Issue</a></li>
+        <li><a href="blood.html">Blood Donors</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="admin.html" class="active" data-role="platform_admin,village_admin">Admin Dashboard</a></li>
+      </ul>
+    </div>
   </nav>
 
-  <section class="page active container" style="padding: 20px 16px 40px;">
-    <div class="page-header">
+  <main class="container">
+    <section class="page-header">
       <h1>Admin Dashboard</h1>
-      <p>Manage villages, users, and community requests.</p>
-    </div>
+      <p>System management, village oversight, and community request processing.</p>
+    </section>
 
     <!-- Create Village -->
-    <div class="card" style="max-width: 720px;" data-role="platform_admin,village_admin">
-      <h3 style="margin-bottom: 12px; color: var(--primary-dark);">1. Create a village</h3>
+    <div class="card" style="max-width: 800px; margin: 0 auto 32px;" data-role="platform_admin,village_admin">
+      <h3 style="margin-bottom: 20px; color: var(--primary); font-weight: 700;">1. Create a Village</h3>
       <form id="village-form" onsubmit="createVillage(event)">
-        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
           <div class="form-group">
-            <label>Village name</label>
+            <label>Village Name</label>
             <input type="text" id="village-name" required placeholder="e.g. Green Valley" />
           </div>
           <div class="form-group">
@@ -57,41 +59,48 @@
         </div>
         <div class="form-group">
           <label>Description</label>
-          <input type="text" id="village-desc" placeholder="A short description..." />
+          <input type="text" id="village-desc" placeholder="Briefly describe the village history or specialty..." />
         </div>
-        <button type="submit" class="btn btn-primary">Create Village</button>
+        <div style="display: flex; justify-content: flex-end;">
+          <button type="submit" class="btn btn-primary">Create Village Profile</button>
+        </div>
       </form>
-      <div id="village-result" style="margin-top: 14px; font-weight: 600; color: var(--success);"></div>
+      <div id="village-result" style="margin-top: 16px; font-weight: 600; color: var(--success); text-align: center;"></div>
     </div>
 
     <!-- Issue Reports -->
-    <div class="card" style="margin-top: 20px; max-width: 720px;" data-role="platform_admin,village_admin">
-      <h3 style="margin-bottom: 12px; color: var(--primary-dark);">2. Issue reports (review & update)</h3>
+    <div class="card" style="margin-bottom: 32px;" data-role="platform_admin,village_admin">
+      <h3 style="margin-bottom: 20px; color: var(--primary); font-weight: 700;">2. Community Request Review</h3>
       <div id="admin-issues" class="table-wrap"></div>
     </div>
 
     <!-- Villages List -->
-    <div class="card" style="margin-top: 20px; max-width: 720px;" data-role="platform_admin,village_admin">
-      <h3 style="margin-bottom: 12px; color: var(--primary-dark);">3. Registered villages</h3>
+    <div class="card" style="margin-bottom: 60px;" data-role="platform_admin,village_admin">
+      <h3 style="margin-bottom: 20px; color: var(--primary); font-weight: 700;">3. Registered Villages</h3>
       <div id="village-list" class="table-wrap"></div>
     </div>
 
     <!-- Resident info -->
-    <div class="card" style="margin-top: 20px; max-width: 720px;" data-role="resident">
-      <h3 style="margin-bottom: 12px; color: var(--primary-dark);">Resident Dashboard</h3>
-      <p>As a resident, you can:</p>
-      <ul style="margin-left: 20px; color: var(--muted); font-size: 0.95rem;">
-        <li>Report community issues</li>
-        <li>Search for blood donors</li>
-        <li>Browse local jobs</li>
-      </ul>
+    <div class="card" style="max-width: 600px; margin: 0 auto 60px; text-align: center;" data-role="resident">
+      <h3 style="margin-bottom: 16px; color: var(--primary); font-weight: 700;">Resident Workspace</h3>
+      <p style="color: var(--text-muted); margin-bottom: 24px;">Manage your contributions and track your requests.</p>
+      <div class="grid" style="grid-template-columns: 1fr; gap: 12px; max-width: 300px; margin: 0 auto;">
+        <a href="issues.html" class="btn btn-outline">Report an Issue</a>
+        <a href="blood.html" class="btn btn-outline">Register as Donor</a>
+        <a href="jobs.html" class="btn btn-outline">Search Opportunities</a>
+      </div>
     </div>
-  </section>
+  </main>
+
+  <footer style="background: #fff; border-top: 1px solid var(--border); padding: 40px 0;">
+    <div class="container" style="text-align: center;">
+      <p style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2026 Smart Village Connect. Administrative Portal.</p>
+    </div>
+  </footer>
 
   <script src="auth.js"></script>
   <script src="app.js"></script>
   <script>
-    // Admins only
     if (!requireAccess(['platform_admin', 'village_admin'])) { }
     renderUserChip();
     renderAdminIssues();
@@ -99,8 +108,5 @@
   </script>
 </body>
 </html>
-
-
-
 
 

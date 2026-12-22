@@ -1,0 +1,261 @@
+/* ============================================================
+   SMART VILLAGE CONNECT - Unified Botanical Design System
+   Premium, Nature-Inspired, Modern.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Botanical Palette */
+  --primary-forest: #245C45;
+  --primary-emerald: #398B72;
+  --bg-mint: #F0FAF6;
+  --white: #FFFFFF;
+  --text-main: #244C3C;
+  --text-muted: #89968F;
+  --input-bg: #F3F5F3;
+  --border: #E8F0ED;
+
+  /* Legacy Compat Variables */
+  --primary: var(--primary-forest);
+  --primary-dark: #1A4332;
+  --primary-light: var(--bg-mint);
+  --bg: var(--bg-mint);
+  --card: var(--white);
+  --success: var(--primary-emerald);
+  --danger: #DC2626;
+
+  /* Shapes & Spacing */
+  --radius-sm: 10px;
+  --radius: 20px;
+  --radius-lg: 30px;
+  --shadow: 0 10px 30px rgba(36, 92, 69, 0.06);
+  --shadow-lg: 0 20px 40px rgba(36, 92, 69, 0.1);
+  --max-width: 1100px;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-mint);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Navigation Header ---------- */
+header {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+
+.brand {
+  font-size: 1.4rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--primary-forest);
+  letter-spacing: -0.02em;
+}
+
+.brand .dot {
+  width: 12px;
+  height: 12px;
+  background: var(--primary-emerald);
+  border-radius: 4px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px rgba(57, 139, 114, 0.4);
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  padding: 10px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-list::-webkit-scrollbar { display: none; }
+
+.nav-list a {
+  padding: 10px 18px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-list a:hover, .nav-list a.active {
+  color: var(--primary-forest);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 30px;
+  box-shadow: var(--shadow);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-emerald);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+  gap: 10px;
+}
+
+.btn-primary {
+  background: var(--primary-emerald);
+  color: var(--white);
+}
+.btn-primary:hover {
+  background: var(--primary-forest);
+  transform: scale(1.02);
+}
+
+.btn-outline {
+  background: var(--white);
+  border: 2px solid var(--border);
+  color: var(--primary-forest);
+}
+.btn-outline:hover {
+  border-color: var(--primary-emerald);
+  background: var(--bg-mint);
+}
+
+/* ---------- Forms ---------- */
+.form-group { margin-bottom: 24px; }
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary-forest);
+}
+
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  padding: 14px 20px;
+  background: var(--input-bg);
+  border: 2px solid transparent;
+  border-radius: 15px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-emerald);
+  background: var(--white);
+  box-shadow: 0 0 0 5px rgba(57, 139, 114, 0.1);
+}
+
+/* ---------- Layout Helpers ---------- */
+.page-header {
+  padding: 80px 0 40px;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--primary-forest);
+  letter-spacing: -0.04em;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+/* ---------- Special Elements ---------- */
+.user-chip {
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--white);
+  color: var(--primary-forest);
+  padding: 8px 16px;
+  border-radius: 50px;
+  box-shadow: var(--shadow);
+}
+
+.badge {
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .page-header h1 { font-size: 2.2rem; }
+  .grid { grid-template-columns: 1fr; }
+  .topbar { padding: 14px 0; }
+}
+
+/* ---------- Login Redesign (Merged) ---------- */
+.login-split { display: flex; min-height: 100vh; width: 100%; background: var(--bg-mint); }
+.login-form-side { flex: 1.2; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; }
+.login-visual-side { flex: 1; display: none; background: var(--primary-forest); position: relative; overflow: hidden; }
+@media (min-width: 768px) { .login-visual-side { display: flex; align-items: center; justify-content: center; } }
+.login-form-container { width: 100%; max-width: 420px; background: var(--white); padding: 50px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); position: relative; }
+
+.leaf-decoration {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.15;
+  z-index: 0;
+}
+.leaf-top-left { top: -40px; left: -40px; transform: rotate(-15deg); }
+.leaf-bottom-right { bottom: -40px; right: -40px; transform: rotate(165deg); }

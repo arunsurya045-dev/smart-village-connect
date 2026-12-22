@@ -1,0 +1,515 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --card: #121216;
+            --border: rgba(255,255,255,0.06);
+            --primary: #8b7cff;
+            --primary-dark: rgba(139, 124, 255, 0.16);
+            --muted: #6c6c80;
+            --muted-dim: rgba(108, 108, 128, 0.4);
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --radius: 20px;
+            --shadow: 0 4px 20px rgba(0,0,0,0.3);
+            --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 0; background: var(--bg); color: #e0e0e7; font-family: var(--font-family); font-size: 15px; line-height: 1.6; overflow-x: hidden; }
+
+        .container { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; gap: 24px; padding: 24px; max-width: 1440px; margin: 0 auto; }
+        @media (max-width: 900px) { .container { grid-template-columns: 1fr; padding: 16px; gap: 16px; } .sidebar { flex-direction: row !important; overflow-x: auto; padding-bottom: 8px; } .nav-item span { display: none; } }
+
+        .sidebar { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; color: var(--muted); text-decoration: none; cursor: pointer; transition: all 150ms ease; }
+        .nav-item:hover { background: var(--card); color: #e0e0e7; }
+        .nav-item.active { background: var(--primary-dark); color: var(--primary); }
+        .nav-icon { width: 20px; height: 20px; fill: currentColor; }
+
+        .main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .greeting { font-size: 32px; font-weight: 700; margin: 0; }
+        .clock { font-size: 36px; font-family: monospace; font-weight: 600; color: var(--primary); }
+
+        .view-section { display: none; animation: fadeUp 200ms ease-out; }
+        .view-section.active { display: block; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); position: relative; }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+        .card-title { margin: 0; font-size: 18px; font-weight: 600; }
+        .card-subtitle { margin: 4px 0 0 0; color: var(--muted); font-size: 14px; }
+
+        .btn { padding: 8px 16px; border-radius: 8px; background: var(--primary); color: white; border: none; cursor: pointer; font-size: 14px; font-weight: 500; transition: opacity 150ms ease; }
+        .btn:hover { opacity: 0.9; }
+        .btn-sm { padding: 4px 12px; font-size: 12px; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+        .focus-input { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: #e0e0e7; width: 100%; font-family: inherit; font-size: 14px; }
+        .focus-input:focus { outline: none; border-color: var(--primary); }
+
+        /* Timeline */
+        .timeline-group { margin-top: 20px; }
+        .timeline-group-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .task-row { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 12px; background: var(--bg); border-radius: 12px; margin-bottom: 8px; cursor: grab; transition: border 150ms ease; border: 1px solid transparent; }
+        .task-row:hover { border-color: var(--border); }
+        .task-row.done { opacity: 0.5; }
+        .checkbox { width: 20px; height: 20px; border: 2px solid var(--border); border-radius: 6px; cursor: pointer; }
+        .checkbox.checked { background: var(--primary); border-color: var(--primary); position: relative; }
+        .checkbox.checked::after { content: 'âœ“'; color: white; font-size: 14px; position: absolute; top: -2px; left: 2px; }
+
+        /* Sleep Gauge */
+        .sleep-gauge { position: relative; width: 200px; height: 100px; margin: 0 auto; }
+        .sleep-needle { stroke: var(--primary); stroke-width: 3; stroke-linecap: round; transform-origin: 100px 100px; transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1); }
+
+        /* Progress Rings */
+        .progress-ring { position: relative; width: 60px; height: 60px; }
+        .progress-ring circle { fill: none; stroke-width: 6; stroke-linecap: round; }
+        .progress-ring__bg { stroke: var(--border); }
+        .progress-ring__value { stroke: var(--primary); transform: rotate(-90deg); transform-origin: center; transition: stroke-dashoffset 400ms ease; }
+        .progress-ring__text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 12px; font-weight: 700; color: var(--primary); }
+
+        /* Dev Board */
+        .dev-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+        .dev-column { background: rgba(255,255,255,0.02); border-radius: 16px; padding: 12px; min-height: 400px; }
+        .dev-column h3 { font-size: 13px; color: var(--muted); text-transform: uppercase; margin-bottom: 12px; text-align: center; }
+        .dev-item { background: var(--card); border: 1px solid var(--border); padding: 12px; border-radius: 12px; margin-bottom: 8px; cursor: grab; font-size: 14px; }
+
+        /* Habits Heatmap */
+        .habit-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 8px; }
+        .habit-dot { width: 100%; aspect-ratio: 1; background: var(--muted-dim); border-radius: 4px; }
+        .habit-dot.active { background: var(--primary); }
+
+        /* Coach Chat */
+        .coach-chat { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; height: 400px; }
+        .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+        .msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 14px; }
+        .msg.bot { background: var(--muted-dim); align-self: flex-start; }
+        .msg.user { background: var(--primary); color: white; align-self: flex-end; }
+        .chat-input { padding: 12px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+
+        /* Notes */
+        .notes-grid { columns: 2; column-gap: 16px; }
+        @media (max-width: 600px) { .notes-grid { columns: 1; } }
+        .note-card { break-inside: avoid; background: var(--card); border: 1px solid var(--border); padding: 16px; border-radius: 16px; margin-bottom: 16px; font-size: 14px; white-space: pre-wrap; }
+
+        .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 1000; }
+        .toast { background: var(--card); border: 1px solid var(--border); padding: 12px 20px; border-radius: 12px; box-shadow: var(--shadow); font-size: 14px; animation: slideIn 200ms ease-out; }
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+        .badge { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+        .badge-success { background: rgba(34, 197, 94, 0.2); color: var(--success); }
+        .badge-warning { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+        .badge-muted { background: var(--muted-dim); color: var(--muted); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <div style="padding: 12px 16px; margin-bottom: 12px;"><h2 style="font-size: 20px; color: var(--primary);">Dash</h2></div>
+            <a class="nav-item active" data-view="today" onclick="switchView('today')">
+                <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                <span>Today</span>
+            </a>
+            <a class="nav-item" data-view="study" onclick="switchView('study')">
+                <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/></svg>
+                <span>Study</span>
+            </a>
+            <a class="nav-item" data-view="goals" onclick="switchView('goals')">
+                <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                <span>Goals</span>
+            </a>
+            <a class="nav-item" data-view="dev" onclick="switchView('dev')">
+                <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                <span>Dev</span>
+            </a>
+            <a class="nav-item" data-view="notes" onclick="switchView('notes')">
+                <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/></svg>
+                <span>Notes</span>
+            </a>
+            <a class="nav-item" data-view="coach" onclick="switchView('coach')">
+                <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/></svg>
+                <span>Coach</span>
+            </a>
+            <a class="nav-item" data-view="me" onclick="switchView('me')">
+                <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+                <span>Me</span>
+            </a>
+        </nav>
+
+        <main class="main">
+            <header class="header">
+                <div><h1 class="greeting" id="greeting">Good Morning</h1><p class="card-subtitle" id="current-date"></p></div>
+                <div class="clock" id="clock">00:00</div>
+            </header>
+
+            <div id="view-container">
+                <!-- TODAY VIEW -->
+                <section id="v-today" class="view-section active">
+                    <div class="grid">
+                        <div class="card" style="grid-column: span 1;">
+                            <div class="card-header"><h2 class="card-title">ðŸŒ™ Sleep</h2><span class="badge badge-muted" id="sleep-status">...</span></div>
+                            <div class="sleep-gauge">
+                                <svg viewBox="0 0 200 100">
+                                    <path d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke="var(--border)" stroke-width="12" stroke-linecap="round"/>
+                                    <line id="needle" class="sleep-needle" x1="100" y1="100" x2="100" y2="30"/>
+                                    <circle cx="100" cy="100" r="6" fill="var(--primary)"/>
+                                </svg>
+                            </div>
+                            <div style="text-align: center; font-size: 24px; font-weight: 700; color: var(--primary); margin-top: -20px;" id="sleep-val">0h</div>
+                            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 20px;" id="sleep-checklist"></div>
+                        </div>
+
+                        <div class="card" style="grid-column: span 2;">
+                            <div class="card-header"><h2 class="card-title">Your day</h2><button class="btn btn-sm btn-outline" onclick="showReview()">Review Day</button></div>
+                            <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+                                <input type="text" class="focus-input" placeholder="gym 6pm 45min" id="quick-add" onkeydown="if(event.key==='Enter') addTask()">
+                                <button class="btn btn-sm" onclick="addTask()">Add</button>
+                            </div>
+                            <div id="timeline-morning" class="timeline-group"><div class="timeline-group-title">Morning</div><div class="timeline-list" id="list-morning"></div></div>
+                            <div id="timeline-afternoon" class="timeline-group"><div class="timeline-group-title">Afternoon</div><div class="timeline-list" id="list-afternoon"></div></div>
+                            <div id="timeline-evening" class="timeline-group"><div class="timeline-group-title">Evening</div><div class="timeline-list" id="list-evening"></div></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STUDY VIEW -->
+                <section id="v-study" class="view-section">
+                    <div class="grid" id="study-grid"></div>
+                </section>
+
+                <!-- GOALS VIEW -->
+                <section id="v-goals" class="view-section">
+                    <div class="grid">
+                        <div class="card">
+                            <h2 class="card-title">ðŸ’§ Water Tracker</h2>
+                            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;" id="water-grid"></div>
+                        </div>
+                        <div class="card">
+                            <h2 class="card-title">ðŸ“ˆ Habit Streaks</h2>
+                            <div id="habits-list" style="margin-top: 16px;"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DEV VIEW -->
+                <section id="v-dev" class="view-section">
+                    <div class="dev-board">
+                        <div class="dev-column" ondragover="event.preventDefault()" ondrop="dropDev(event, 'todo')"><h3>Todo</h3><div id="dev-todo"></div></div>
+                        <div class="dev-column" ondragover="event.preventDefault()" ondrop="dropDev(event, 'doing')"><h3>Doing</h3><div id="dev-doing"></div></div>
+                        <div class="dev-column" ondragover="event.preventDefault()" ondrop="dropDev(event, 'done')"><h3>Done</h3><div id="dev-done"></div></div>
+                    </div>
+                </section>
+
+                <!-- NOTES VIEW -->
+                <section id="v-notes" class="view-section">
+                    <div style="margin-bottom: 20px; display: flex; gap: 12px;">
+                        <input type="text" class="focus-input" placeholder="Search notes..." oninput="renderNotes(this.value)">
+                        <button class="btn" onclick="addNote()">+ New Note</button>
+                    </div>
+                    <div class="notes-grid" id="notes-list"></div>
+                </section>
+
+                <!-- COACH VIEW -->
+                <section id="v-coach" class="view-section">
+                    <div class="coach-chat">
+                        <div class="chat-messages" id="chat-messages"></div>
+                        <div class="chat-input">
+                            <input type="text" class="focus-input" id="chat-input" placeholder="Ask coach or log (e.g. 'drank 2 glasses')..." onkeydown="if(event.key==='Enter') sendChat()">
+                            <button class="btn" onclick="sendChat()">Send</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ME VIEW -->
+                <section id="v-me" class="view-section">
+                    <div class="card">
+                        <h2 class="card-title">Profile</h2>
+                        <div style="margin-top: 16px;">
+                            <label style="display: block; margin-bottom: 8px; font-size: 13px; color: var(--muted);">NAME</label>
+                            <input type="text" class="focus-input" id="user-name" onchange="updateProfile('name', this.value)">
+                        </div>
+                        <div style="margin-top: 24px; display: flex; gap: 12px;">
+                            <button class="btn btn-outline" onclick="exportData()">Export Data</button>
+                            <button class="btn btn-outline" onclick="resetData()" style="color: var(--danger);">Reset Everything</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script>
+        // --- DATA & STATE ---
+        const DEFAULT_STATE = {
+            name: 'Arun',
+            tasks: [
+                { id: '1', title: 'Plan the week', time: '09:00', duration: 30, done: false, period: 'morning' },
+                { id: '2', title: 'Study Cloud Security', time: '14:00', duration: 60, done: true, period: 'afternoon' }
+            ],
+            study: {
+                tracks: [
+                    { id: 'cloud', name: 'Cloud Security', topics: [{ id: 'cs1', title: 'IAM Roles', status: 'learning', confidence: 3, hours: 4 }] },
+                    { id: 'linux', name: 'Linux Mastery', topics: [{ id: 'li1', title: 'Shell Scripting', status: 'done', confidence: 5, hours: 12 }] }
+                ]
+            },
+            sleep: { hour: 7.5, checklist: [{ id: 'phone', text: 'No phone 30m before', done: true }, { id: 'read', text: 'Read for 15m', done: false }] },
+            water: 3,
+            habits: [{ id: 'h1', title: 'Meditation', history: [1,1,0,1,1,1,0] }, { id: 'h2', title: 'Coding', history: [1,1,1,1,0,1,1] }],
+            dev: [
+                { id: 'd1', title: 'Refactor state', status: 'todo' },
+                { id: 'd2', title: 'Add drag and drop', status: 'doing' }
+            ],
+            notes: [{ id: 'n1', text: '# Goal for 2027\nBecome a cloud expert.' }],
+            chat: [{ role: 'bot', text: 'Hello! How can I help you today?' }]
+        };
+
+        let state = JSON.parse(localStorage.getItem('dash_v1')) || DEFAULT_STATE;
+
+        function save() { localStorage.setItem('dash_v1', JSON.stringify(state)); }
+
+        // --- CORE UI ---
+        function switchView(viewId) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === viewId));
+            document.querySelectorAll('.view-section').forEach(el => el.classList.toggle('active', el.id === `v-${viewId}`));
+            renderView(viewId);
+        }
+
+        function toast(msg) {
+            const el = document.getElementById('toast-container');
+            const t = document.createElement('div');
+            t.className = 'toast';
+            t.textContent = msg;
+            el.appendChild(t);
+            setTimeout(() => t.remove(), 3000);
+        }
+
+        function esc(str) {
+            const d = document.createElement('div');
+            d.textContent = str;
+            return d.innerHTML;
+        }
+
+        // --- RENDERERS ---
+        function renderView(viewId) {
+            updateHeader();
+            if (viewId === 'today') renderToday();
+            if (viewId === 'study') renderStudy();
+            if (viewId === 'goals') renderGoals();
+            if (viewId === 'dev') renderDev();
+            if (viewId === 'notes') renderNotes();
+            if (viewId === 'coach') renderCoach();
+            if (viewId === 'me') renderMe();
+        }
+
+        function updateHeader() {
+            const now = new Date();
+            document.getElementById('clock').textContent = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('current-date').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+            const hr = now.getHours();
+            const g = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+            document.getElementById('greeting').textContent = `${g}, ${state.name}`;
+        }
+
+        function renderToday() {
+            // Sleep Gauge
+            const needle = document.getElementById('needle');
+            const deg = -90 + (state.sleep.hour / 12) * 180;
+            needle.style.transform = `rotate(${deg}deg)`;
+            document.getElementById('sleep-val').textContent = state.sleep.hour + 'h';
+            document.getElementById('sleep-status').textContent = state.sleep.hour >= 8 ? 'Perfect' : 'Need more';
+
+            document.getElementById('sleep-checklist').innerHTML = state.sleep.checklist.map(c => `
+                <div style="display:flex;gap:8px;align-items:center;font-size:13px;">
+                    <div class="checkbox ${c.done ? 'checked' : ''}" onclick="toggleSleepCheck('${c.id}')"></div>
+                    <span>${esc(c.text)}</span>
+                </div>
+            `).join('');
+
+            // Tasks
+            const periods = ['morning', 'afternoon', 'evening'];
+            periods.forEach(p => {
+                const list = document.getElementById('list-' + p);
+                const items = state.tasks.filter(t => t.period === p);
+                list.innerHTML = items.length ? items.map(t => `
+                    <div class="task-row ${t.done ? 'done' : ''}" draggable="true" ondragstart="event.dataTransfer.setData('taskid', '${t.id}')">
+                        <div class="checkbox ${t.done ? 'checked' : ''}" onclick="toggleTask('${t.id}')"></div>
+                        <div style="font-size:14px;">${esc(t.title)} <span style="color:var(--muted);font-size:12px;margin-left:4px;">${t.time}</span></div>
+                        <div onclick="deleteTask('${t.id}')" style="cursor:pointer;color:var(--muted);font-size:12px;">âœ•</div>
+                    </div>
+                `).join('') : '<div style="color:var(--muted-dim);font-size:13px;padding:8px;">No tasks</div>';
+            });
+        }
+
+        function addTask() {
+            const input = document.getElementById('quick-add');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const timeMatch = text.match(/(\d+)(am|pm|:)/);
+            const time = timeMatch ? timeMatch[0] : '09:00';
+            const hr = parseInt(time);
+            let period = 'morning';
+            if (hr >= 12 && hr < 18) period = 'afternoon';
+            if (hr >= 18 || (time.includes('pm') && hr < 12)) period = 'evening';
+
+            state.tasks.push({ id: Date.now().toString(), title: text.replace(time, '').trim(), time, period, done: false });
+            input.value = '';
+            save(); renderToday();
+        }
+
+        function toggleTask(id) {
+            const t = state.tasks.find(x => x.id === id);
+            if (t) t.done = !t.done;
+            save(); renderToday();
+        }
+
+        function deleteTask(id) {
+            state.tasks = state.tasks.filter(x => x.id !== id);
+            save(); renderToday();
+        }
+
+        function renderStudy() {
+            const grid = document.getElementById('study-grid');
+            grid.innerHTML = state.study.tracks.map(track => `
+                <div class="card">
+                    <div class="card-header"><h3 class="card-title">${esc(track.name)}</h3></div>
+                    ${track.topics.map(topic => {
+                        const pct = (topic.confidence / 5) * 100;
+                        const dash = 175.9 - (175.9 * pct / 100);
+                        return `
+                            <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;">
+                                <div class="progress-ring">
+                                    <svg width="60" height="60"><circle class="progress-ring__bg" cx="30" cy="30" r="28"/><circle class="progress-ring__value" cx="30" cy="30" r="28" stroke-dasharray="175.9" stroke-dashoffset="${dash}"/></svg>
+                                    <div class="progress-ring__text">${topic.confidence}/5</div>
+                                </div>
+                                <div style="flex:1;">
+                                    <div style="font-weight:600;font-size:14px;">${esc(topic.title)}</div>
+                                    <div style="font-size:12px;color:var(--muted);">${topic.hours} hours logged</div>
+                                </div>
+                                <span class="badge ${topic.status === 'done' ? 'badge-success' : 'badge-warning'}">${topic.status}</span>
+                            </div>
+                        `;
+                    }).join('')}
+                    <button class="btn btn-sm btn-outline" style="width:100%;" onclick="toast('Pomodoro started')">Start Pomodoro</button>
+                </div>
+            `).join('');
+        }
+
+        function renderGoals() {
+            const wg = document.getElementById('water-grid');
+            wg.innerHTML = Array(8).fill(0).map((_, i) => `
+                <div onclick="updateWater(${i+1})" style="cursor:pointer;font-size:24px;opacity:${i < state.water ? 1 : 0.2};">ðŸ’§</div>
+            `).join('');
+
+            const hl = document.getElementById('habits-list');
+            hl.innerHTML = state.habits.map(h => `
+                <div style="margin-bottom:16px;">
+                    <div style="font-size:14px;margin-bottom:4px;">${esc(h.title)}</div>
+                    <div class="habit-grid">${h.history.map(day => `<div class="habit-dot ${day ? 'active' : ''}"></div>`).join('')}</div>
+                </div>
+            `).join('');
+        }
+
+        function updateWater(val) { state.water = val; save(); renderGoals(); }
+
+        function renderDev() {
+            const cols = ['todo', 'doing', 'done'];
+            cols.forEach(c => {
+                const el = document.getElementById('dev-' + c);
+                el.innerHTML = state.dev.filter(d => d.status === c).map(d => `
+                    <div class="dev-item" draggable="true" ondragstart="event.dataTransfer.setData('devid', '${d.id}')">${esc(d.title)}</div>
+                `).join('');
+            });
+        }
+
+        function dropDev(e, status) {
+            const id = e.dataTransfer.getData('devid');
+            const item = state.dev.find(d => d.id === id);
+            if (item) { item.status = status; save(); renderDev(); }
+        }
+
+        function renderNotes(search = '') {
+            const list = document.getElementById('notes-list');
+            const filtered = state.notes.filter(n => n.text.toLowerCase().includes(search.toLowerCase()));
+            list.innerHTML = filtered.map(n => `<div class="note-card">${esc(n.text)}</div>`).join('');
+        }
+
+        function addNote() {
+            const text = prompt('Enter note:');
+            if (text) { state.notes.push({ id: Date.now().toString(), text }); save(); renderNotes(); }
+        }
+
+        function renderCoach() {
+            const msgs = document.getElementById('chat-messages');
+            msgs.innerHTML = state.chat.map(m => `<div class="msg ${m.role}">${esc(m.text)}</div>`).join('');
+            msgs.scrollTop = msgs.scrollHeight;
+        }
+
+        function sendChat() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            state.chat.push({ role: 'user', text });
+
+            // Basic Coach Logic
+            let reply = "I'm listening. Keep going!";
+            if (text.toLowerCase().includes('water')) {
+                const num = text.match(/\d+/);
+                if (num) { state.water = parseInt(num[0]); reply = `Logged ${num[0]} glasses of water.`; }
+            }
+            if (text.toLowerCase().includes('sleep')) {
+                const num = text.match(/\d+/);
+                if (num) { state.hour = parseFloat(num[0]); reply = `Updated sleep to ${num[0]} hours.`; }
+            }
+
+            state.chat.push({ role: 'bot', text: reply });
+            input.value = '';
+            save(); renderCoach(); renderGoals(); renderToday();
+        }
+
+        function renderMe() {
+            document.getElementById('user-name').value = state.name;
+        }
+
+        function updateProfile(key, val) { state[key] = val; save(); updateHeader(); }
+        function resetData() { if(confirm('Are you sure?')) { localStorage.clear(); location.reload(); } }
+        function exportData() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'dash_backup.json'; a.click();
+        }
+
+        // --- INIT ---
+        window.onload = () => {
+            updateHeader();
+            renderView('today');
+            setInterval(updateHeader, 30000);
+
+            // Keyboard shortcut
+            window.onkeydown = (e) => {
+                if (e.ctrlKey && e.key === 'k') {
+                    e.preventDefault();
+                    switchView('notes');
+                }
+            };
+        };
+    </script>
+</body>
+</html>
+
+
