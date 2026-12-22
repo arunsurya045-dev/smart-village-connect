@@ -1,2 +1,10 @@
 .claude/settings.local.json
 .worktrees/
+.claude/
+.superpowers/
+awesome-claude-trading/
+docs/superpowers/
+references/
+*.bak
+*.css.bak
+*.jng.jpeg
