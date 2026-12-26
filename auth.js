@@ -157,6 +157,7 @@ function renderUserChip() {
   }
   if (authBtn) {
     authBtn.textContent = 'Logout';
+    authBtn.className = 'btn-logout';
     authBtn.onclick = logout;
     authBtn.style.display = 'inline-block';
   }

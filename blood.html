@@ -3,73 +3,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blood Donors - Smart Village Connect</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Blood Donor Network - Smart Village Connect</title>
+  <link rel="stylesheet" href="style-botanical.css" />
 </head>
 <body>
 
   <header>
     <div class="topbar container">
       <a href="home.html" class="brand">
-        <span class="dot" title="live indicator"></span>
+        <span class="dot"></span>
         Smart Village Connect
       </a>
-              <a href="notifications.html" style="margin-right:15px; color:white; font-size:1.2rem;">&#128276;</a>
-
+      <div class="user-area">
+        <a href="notifications.html" style="text-decoration: none; font-size: 1.2rem;">&#128276;</a>
         <span id="user-chip" class="user-chip">Guest</span>
         <button class="btn-auth" id="auth-btn">Login</button>
       </div>
     </div>
   </header>
 
-    <nav>
-    <ul class="nav-list container">
-      <li><a href="home.html" >Home</a></li>
-      <li><a href="directory.html" >Village Directory</a></li>
-      <li><a href="shops.html" >Shops</a></li>
-      <li><a href="announcements.html" >Announcements</a></li>
-      <li><a href="issues.html" >Report an Issue</a></li>
-      <li><a href="blood.html" class="active">Blood Donors</a></li>
-      <li><a href="jobs.html" >Jobs</a></li>
-      <li><a href="admin.html"  data-role="platform_admin,village_admin">Admin Dashboard</a></li>
-    </ul>
+  <nav>
+    <div class="container">
+      <ul class="nav-list">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="directory.html">Village Directory</a></li>
+        <li><a href="shops.html">Shops</a></li>
+        <li><a href="announcements.html">Announcements</a></li>
+        <li><a href="issues.html">Report an Issue</a></li>
+        <li><a href="blood.html" class="active">Blood Donors</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="admin.html" data-role="platform_admin,village_admin">Admin Dashboard</a></li>
+      </ul>
+    </div>
   </nav>
 
-  <section class="page active container" style="padding: 20px 16px 40px;">
-    <div class="page-header">
+  <main class="container">
+    <section class="page-header">
       <h1>Blood Donor Network</h1>
-      <p>Find voluntary donors in your village. Donors choose what to share and can go unavailable at any time.</p>
-    </div>
+      <p>A community-driven initiative to connect those in need with local voluntary donors.</p>
+    </section>
 
-    <div class="card">
-      <div class="form-group" style="margin-bottom: 16px; display: flex; gap: 10px; align-items: flex-end;">
-        <select id="blood-village" style="flex: 1;"></select>
-        <select id="blood-group" style="width: 150px;">
-          <option value="">All blood groups</option>
-          <option value="A+">A+</option><option value="A-">A-</option>
-          <option value="B+">B+</option><option value="B-">B-</option>
-          <option value="O+">O+</option><option value="O-">O-</option>
-          <option value="AB+">AB+</option><option value="AB-">AB-</option>
-        </select>
-        <button class="btn btn-primary btn-sm" onclick="renderDonors()">Search</button>
+    <div class="card" style="margin-bottom: 32px;">
+      <h3 style="margin-bottom: 20px; color: var(--primary); font-weight: 700;">Search Available Donors</h3>
+      <div class="form-group" style="display: flex; gap: 12px; align-items: flex-end; margin: 0;">
+        <div style="flex: 1;">
+          <label for="blood-village">Village</label>
+          <select id="blood-village"></select>
+        </div>
+        <div style="width: 150px;">
+          <label for="blood-group">Blood Group</label>
+          <select id="blood-group">
+            <option value="">All Groups</option>
+            <option value="A+">A+</option><option value="A-">A-</option>
+            <option value="B+">B+</option><option value="B-">B-</option>
+            <option value="O+">O+</option><option value="O-">O-</option>
+            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="renderDonors()" style="height: 48px; padding: 0 24px;">Search</button>
       </div>
-      <div id="donor-list" class="grid"></div>
     </div>
 
-    <div class="card" style="margin-top: 20px; max-width: 600px;">
-      <h3 style="margin-bottom: 10px; color: var(--primary-dark);">Register as a donor</h3>
-      <p class="hint" style="margin-bottom: 10px;">Your phone number is never shown publicly. The platform contacts you only if you consent.</p>
+    <div id="donor-list" class="grid" style="margin-bottom: 60px;"></div>
+
+    <div class="card" style="max-width: 600px; margin: 0 auto 60px;">
+      <h3 style="margin-bottom: 16px; color: var(--primary); font-weight: 700;">Register as a Donor</h3>
+      <p class="hint" style="margin-bottom: 24px; color: var(--text-muted);">Your phone number is kept private and will only be shared if you are contacted through the platform.</p>
       <form id="donor-form" onsubmit="registerDonor(event)">
         <div class="form-group">
           <label>Village</label>
           <select id="donor-village" required></select>
         </div>
         <div class="form-group">
-          <label>Your name</label>
+          <label>Full Name</label>
           <input type="text" id="donor-name" required placeholder="e.g. Anjali Menon" />
         </div>
         <div class="form-group">
-          <label>Blood group</label>
+          <label>Blood Group</label>
           <select id="donor-group" required>
             <option value="A+">A+</option><option value="A-">A-</option>
             <option value="B+">B+</option><option value="B-">B-</option>
@@ -78,21 +88,20 @@
           </select>
         </div>
         <div class="form-group">
-          <label>Phone (kept private)</label>
+          <label>Phone (Private)</label>
           <input type="tel" id="donor-phone" required placeholder="e.g. 9876543210" />
         </div>
-        <div class="form-group">
-          <label style="display: flex; align-items: center; gap: 8px; font-weight: 600;">
-            <input type="checkbox" id="donor-consent" required />
-            I consent to be contacted for blood donation requests
+        <div class="form-group" style="margin-bottom: 24px;">
+          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+            <input type="checkbox" id="donor-consent" required style="width: auto;"/>
+            I consent to be contacted for blood donation requests.
           </label>
-          <p class="hint">You can withdraw consent anytime from your village admin dashboard.</p>
         </div>
-        <button type="submit" class="btn btn-primary">Register as Donor</button>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Register as Donor</button>
       </form>
-      <div id="donor-result" style="margin-top: 14px; font-weight: 600; color: var(--success);"></div>
+      <div id="donor-result" style="margin-top: 16px; font-weight: 600; color: var(--success); text-align: center;"></div>
     </div>
-  </section>
+  </main>
 
   <script src="auth.js"></script>
   <script src="app.js"></script>
@@ -104,7 +113,5 @@
   </script>
 </body>
 </html>
-
-
 
 

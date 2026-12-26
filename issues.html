@@ -4,77 +4,82 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Report an Issue - Smart Village Connect</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style-botanical.css" />
 </head>
 <body>
 
   <header>
     <div class="topbar container">
       <a href="home.html" class="brand">
-        <span class="dot" title="live indicator"></span>
+        <span class="dot"></span>
         Smart Village Connect
       </a>
-              <a href="notifications.html" style="margin-right:15px; color:white; font-size:1.2rem;">&#128276;</a>
-
+      <div class="user-area">
+        <a href="notifications.html" style="text-decoration: none; font-size: 1.2rem;">&#128276;</a>
         <span id="user-chip" class="user-chip">Guest</span>
         <button class="btn-auth" id="auth-btn">Login</button>
       </div>
     </div>
   </header>
 
-    <nav>
-    <ul class="nav-list container">
-      <li><a href="home.html" >Home</a></li>
-      <li><a href="directory.html" >Village Directory</a></li>
-      <li><a href="shops.html" >Shops</a></li>
-      <li><a href="announcements.html" >Announcements</a></li>
-      <li><a href="issues.html" class="active">Report an Issue</a></li>
-      <li><a href="blood.html" >Blood Donors</a></li>
-      <li><a href="jobs.html" >Jobs</a></li>
-      <li><a href="admin.html"  data-role="platform_admin,village_admin">Admin Dashboard</a></li>
-    </ul>
+  <nav>
+    <div class="container">
+      <ul class="nav-list">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="directory.html">Village Directory</a></li>
+        <li><a href="shops.html">Shops</a></li>
+        <li><a href="announcements.html">Announcements</a></li>
+        <li><a href="issues.html" class="active">Report an Issue</a></li>
+        <li><a href="blood.html">Blood Donors</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="admin.html" data-role="platform_admin,village_admin">Admin Dashboard</a></li>
+      </ul>
+    </div>
   </nav>
 
-  <section class="page active container" style="padding: 20px 16px 40px;">
-    <div class="page-header">
+  <main class="container">
+    <section class="page-header">
       <h1>Report a Community Issue</h1>
-      <p>Tell your village administrator about a problem — damaged roads, water shortages, broken streetlights, etc.</p>
-    </div>
+      <p>Your reports help village administrators improve local infrastructure and services.</p>
+    </section>
 
-    <div class="card" style="max-width: 600px;">
-      <form id="issue-form" onsubmit="submitIssue(event)">
-        <div class="form-group">
-          <label>Village</label>
-          <select id="issue-village" required></select>
-        </div>
-        <div class="form-group">
-          <label>Your name (optional)</label>
-          <input type="text" id="issue-name" placeholder="e.g. Ravi Kumar" />
-        </div>
-        <div class="form-group">
-          <label>Issue type</label>
-          <select id="issue-type" required>
-            <option value="Road">Damaged road</option>
-            <option value="Water">Water shortage</option>
-            <option value="Light">Broken streetlight</option>
-            <option value="Waste">Garbage / waste</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Description</label>
-          <textarea id="issue-desc" placeholder="Where exactly is the problem and what happened?" required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary">Submit Report</button>
-      </form>
-      <div id="issue-result" style="margin-top: 14px; font-weight: 600; color: var(--success);"></div>
-    </div>
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
+      <div class="card">
+        <h3 style="margin-bottom: 20px; color: var(--primary); font-weight: 700;">Submit New Report</h3>
+        <form id="issue-form" onsubmit="submitIssue(event)">
+          <div class="form-group">
+            <label>Village</label>
+            <select id="issue-village" required></select>
+          </div>
+          <div class="form-group">
+            <label>Your Name (Optional)</label>
+            <input type="text" id="issue-name" placeholder="e.g. Ravi Kumar" />
+          </div>
+          <div class="form-group">
+            <label>Issue Type</label>
+            <select id="issue-type" required>
+              <option value="Road">Damaged Road</option>
+              <option value="Water">Water Shortage</option>
+              <option value="Light">Broken Streetlight</option>
+              <option value="Waste">Garbage / Waste</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="issue-desc" placeholder="Where is the problem? Provide details..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Report</button>
+        </form>
+        <div id="issue-result" style="margin-top: 16px; font-weight: 600; color: var(--success); text-align: center;"></div>
+      </div>
 
-    <div class="card" style="margin-top: 20px; max-width: 600px;">
-      <h3 style="margin-bottom: 10px; color: var(--primary-dark);">Your recent reports</h3>
-      <div id="my-issues" class="empty">No reports yet.</div>
+      <div class="card">
+        <h3 style="margin-bottom: 20px; color: var(--primary); font-weight: 700;">Your Recent Reports</h3>
+        <div id="my-issues">No reports submitted yet.</div>
+      </div>
     </div>
-  </section>
+  </main>
 
   <script src="auth.js"></script>
   <script src="app.js"></script>
@@ -86,6 +91,5 @@
   </script>
 </body>
 </html>
-
 
 
